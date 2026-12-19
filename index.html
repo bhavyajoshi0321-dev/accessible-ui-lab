@@ -23,7 +23,7 @@
 <div class="bench">
 <div class="demo"><p class="eyebrow">WORKING EXAMPLE</p><h3>Reserve a demo seat</h3><p>Use the sample address. Nothing is sent or stored.</p>
 <form id="practice-form" novalidate>
-<div id="error-summary" class="error-summary" tabindex="-1" hidden><strong>There is a problem</strong><a href="#practice-email" id="error-link"></a></div>
+<div id="error-summary" class="error-summary" role="group" aria-labelledby="error-heading" tabindex="-1" hidden><strong id="error-heading">There is a problem</strong><a href="#practice-email" id="error-link"></a></div>
 <label class="field" for="practice-email">Email address <span>(required)</span></label><p class="hint" id="email-hint">Use demo@example.com.</p><p class="error-line" id="email-error" hidden></p><input id="practice-email" type="email" required autocomplete="off" aria-describedby="email-hint" inputmode="email">
 <div class="controls"><button class="primary" type="submit">Check form</button><button class="text-button" type="button" id="fill-example">Use sample</button></div><p id="form-status" class="trace" role="status">Ready · try submitting without an email.</p>
 </form></div>

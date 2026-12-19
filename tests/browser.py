@@ -29,7 +29,7 @@ with sync_playwright() as p:
         page.get_by_role("link", name="02 Form errors").click()
         expect(page.get_by_role("heading", name="Errors you can fix")).to_be_focused()
         page.get_by_role("button", name="Check form").click()
-        expect(page.locator("#error-summary")).to_be_focused()
+        expect(page.get_by_role("group", name="There is a problem")).to_be_focused()
         page.get_by_role("link", name="Enter an email address.", exact=True).click()
         email = page.get_by_role("textbox", name="Email address")
         expect(email).to_be_focused()
