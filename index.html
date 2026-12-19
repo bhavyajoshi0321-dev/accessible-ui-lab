@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Three hands-on accessibility exercises to try in your browser."><title>Accessible UI Lab · Field Manual</title><link rel="stylesheet" href="styles.css"><script src="contrast.js" defer></script><script src="app.js" defer></script></head>
+<body>
+<a class="skip" href="#workbench">Skip to the exercise</a>
+<header class="mast"><div class="wrap mast-row"><a class="brand" href="./"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 11V2h9m6 0h9v9m0 6v9h-9m-6 0H2v-9M9 14h10m-5-5v10" fill="none" stroke="currentColor" stroke-width="2"/></svg>Accessible UI Lab</a><span>INTERACTION FIELD MANUAL</span></div></header>
+<main class="wrap">
+<section class="intro" aria-labelledby="title"><div><p class="eyebrow">A HANDS-ON FRONTEND WORKSHOP</p><h1 id="title">Make it<br> work for more.</h1></div><div class="intro-copy"><p>Small interface choices change who can use a website. Try three working examples, compare what changed, and test the difference yourself.</p><p class="micro">VOLUME 01 / KEYBOARD · FORMS · CONTRAST</p></div></section>
+<div class="workshop">
+<nav class="index" aria-label="Exercises"><p class="eyebrow">THE EXERCISES</p><a href="#focus" data-target="focus" aria-current="location"><span>01</span> Focus return</a><a href="#errors" data-target="errors"><span>02</span> Form errors</a><a href="#contrast" data-target="contrast"><span>03</span> Text contrast</a><p class="index-note">Run the interaction. Then verify it yourself with the checklist.</p></nav>
+<div id="workbench" tabindex="-1">
+<section id="focus" class="sheet" aria-labelledby="focus-title">
+<header class="sheet-head"><div><p class="eyebrow">01 / KEYBOARD</p><h2 id="focus-title" tabindex="-1">The focus round trip</h2></div><span class="stamp">MODAL</span></header>
+<div class="sheet-body"><p class="lead">Where does your keyboard go when a dialog opens, and where does it land when you close it?</p>
+<div class="bench">
+<div class="demo"><p class="eyebrow">WORKING EXAMPLE</p><h3>Session notes</h3><p>Open the notes with the button below. Try Tab and Shift+Tab, then Escape.</p><button id="launcher" class="primary">Open session notes</button><p id="focus-trace" class="trace" role="status">Ready · open the dialog to begin.</p></div>
+<div class="notes"><p class="eyebrow">COMPARE THE BEHAVIOUR</p><p><strong>Before:</strong> Focus stays behind the overlay or disappears when it closes.</p><p><strong>After:</strong> Focus enters the dialog, stays within it while open, and returns to the launcher on close.</p><a href="https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/">W3C dialog pattern</a></div></div>
+<fieldset class="check"><legend>Your manual check</legend><label><input type="checkbox"> I could reach both dialog actions with the keyboard.</label><label><input type="checkbox"> Closing returned focus to “Open session notes”.</label></fieldset>
+</div></section>
+<section id="errors" class="sheet" aria-labelledby="errors-title" hidden>
+<header class="sheet-head"><div><p class="eyebrow">02 / FORMS</p><h2 id="errors-title" tabindex="-1">Errors you can fix</h2></div><span class="stamp">VALIDATION</span></header>
+<div class="sheet-body"><p class="lead">A red outline is not an explanation. Submit the empty practice form, then follow its instructions.</p>
+<div class="bench">
+<div class="demo"><p class="eyebrow">WORKING EXAMPLE</p><h3>Reserve a demo seat</h3><p>Use the sample address. Nothing is sent or stored.</p>
+<form id="practice-form" novalidate>
+<div id="error-summary" class="error-summary" tabindex="-1" hidden><strong>There is a problem</strong><a href="#practice-email" id="error-link"></a></div>
+<label class="field" for="practice-email">Email address <span>(required)</span></label><p class="hint" id="email-hint">Use demo@example.com.</p><p class="error-line" id="email-error" hidden></p><input id="practice-email" type="email" required autocomplete="off" aria-describedby="email-hint" inputmode="email">
+<div class="controls"><button class="primary" type="submit">Check form</button><button class="text-button" type="button" id="fill-example">Use sample</button></div><p id="form-status" class="trace" role="status">Ready · try submitting without an email.</p>
+</form></div>
+<div class="notes"><p class="eyebrow">COMPARE THE BEHAVIOUR</p><p><strong>Before:</strong> The field turns red. There is no message or clue about how to recover.</p><p><strong>After:</strong> Keyboard focus moves to a text summary; its link leads to the field, whose label and error are associated in markup.</p><a href="https://design-system.service.gov.uk/components/error-summary/">GOV.UK error summary</a></div></div>
+<fieldset class="check"><legend>Your manual check</legend><label><input type="checkbox"> I could find the error without relying on colour.</label><label><input type="checkbox"> The summary link took me to the email field.</label></fieldset>
+</div></section>
+<section id="contrast" class="sheet" aria-labelledby="contrast-title" hidden>
+<header class="sheet-head"><div><p class="eyebrow">03 / COLOUR</p><h2 id="contrast-title" tabindex="-1">Make the words legible</h2></div><span class="stamp">CONTRAST</span></header>
+<div class="sheet-body"><p class="lead">Compare a faint palette with a stronger one. Then try two custom colours to see the actual ratio.</p>
+<div class="bench">
+<div class="demo"><p class="eyebrow">WORKING EXAMPLE</p><div class="controls presets"><button class="secondary" id="faint" aria-pressed="false">Before: faint</button><button class="secondary" id="strong" aria-pressed="true">After: stronger</button></div>
+<div class="sample" id="swatch" aria-hidden="true"><span>Make room for every reader.</span></div>
+<p class="hint">Sample text: “Make room for every reader.”</p>
+<div class="colors"><label for="fg">Text colour <input id="fg" type="color" value="#202a4b"></label><label for="bg">Background <input id="bg" type="color" value="#f7f4ed"></label></div>
+<p id="ratio" class="trace" role="status"></p></div>
+<div class="notes"><p class="eyebrow">WHAT THE NUMBER MEANS</p><p><strong>4.5:1</strong> is the Level AA threshold for normal text under WCAG 2.2. Large text has a different threshold.</p><p>This lab compares solid colours only. It does not evaluate gradients, text over images, or overall conformance.</p><a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">W3C contrast guidance</a></div></div>
+<fieldset class="check"><legend>Your manual check</legend><label><input type="checkbox"> I can tell if a pair meets the normal-text threshold.</label><label><input type="checkbox"> I tried a colour pair of my own.</label></fieldset>
+</div></section>
+</div></div>
+</main>
+<footer class="footer"><div class="wrap footer-row"><span>ACCESSIBLE UI LAB · BUILT BY BHAVYA JOSHI</span><span>Practice exercises, not an accessibility certification.</span></div></footer>
+<dialog id="notes-dialog" aria-labelledby="notes-title" aria-describedby="notes-copy"><p class="eyebrow">SESSION NOTES</p><h2 id="notes-title">Inside the dialog</h2><p id="notes-copy">The rest of the page is inactive while this dialog is open. Use Tab to move between the two actions, or press Escape to close.</p><div class="controls"><button id="close-notes" class="primary" autofocus>Close notes</button><button id="save-notes" class="secondary">Finish exercise</button></div></dialog>
+</body></html>
